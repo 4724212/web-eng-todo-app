@@ -11,7 +11,7 @@ export function AddTodoForm() {
         <input value={title} onChange={(event) => setTitle(event.target.value)} />
       </label>
       <p>入力中：{title}</p>
-      <p>今回は入力の確認まで。追加・保存は第15回で行う。</p>
+      <p>追加は第13回の課題で実装する。</p>
     </section>
   );
 }
