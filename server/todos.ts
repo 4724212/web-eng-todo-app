@@ -7,6 +7,11 @@ const todos: Todo[] = [
 ];
 
 export async function getTodos(): Promise<Todo[]> {
-  await new Promise<void>((resolve) => setTimeout(resolve, 1500));
   return todos;
+}
+
+export async function createTodo(title: string): Promise<Todo> {
+  const todo: Todo = { id: Date.now(), title, completed: false };
+  todos.push(todo);
+  return todo;
 }
