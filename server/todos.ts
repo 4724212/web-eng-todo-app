@@ -7,6 +7,5 @@ const todos: Todo[] = [
 ];
 
 export async function getTodos(): Promise<Todo[]> {
-  await new Promise<void>((resolve) => setTimeout(resolve, 1500));
   return todos;
 }
