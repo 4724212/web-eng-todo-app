@@ -2,15 +2,28 @@
 
 import { useState } from "react";
 
-export function AddTodoForm() {
+type AddTodoFormProps = { onAdd: (title: string) => Promise<void> };
+
+export function AddTodoForm({ onAdd }: AddTodoFormProps) {
   const [title, setTitle] = useState<string>("");
+  const [error, setError] = useState<string>("");
   return (
-    <section>
+    <form onSubmit={async (event) => {
+      event.preventDefault();
+      setError("");
+      try {
+        await onAdd(title);
+        setTitle("");
+      } catch {
+        setError("追加できなかった");
+      }
+    }}>
       <label>新しいTODO
-        <input value={title} disabled
+        <input value={title} required
           onChange={(event) => setTitle(event.target.value)} />
       </label>
-      <p>TODOの追加は課題で実装する。</p>
-    </section>
+      <button type="submit">追加</button>
+      {error && <p>{error}</p>}
+    </form>
   );
 }

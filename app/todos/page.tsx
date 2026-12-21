@@ -26,12 +26,23 @@ export default function TodosPage() {
     loadTodos();
   }, []);
 
+  async function addTodo(title: string): Promise<void> {
+    const response = await fetch("/api/todos", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ title }),
+    });
+    if (!response.ok) throw new Error("追加に失敗した");
+    const todo: Todo = await response.json();
+    setTodos((current) => [...current, todo]);
+  }
+
   return (
     <main>
       <h1>TODO</h1>
       {loading ? <p>TODOを読み込み中...</p> : error ? <p>{error}</p> : (
         <>
-          <AddTodoForm />
+          <AddTodoForm onAdd={addTodo} />
           {todos.length === 0
             ? <p>登録されているTODOはない。</p>
             : <TodoList todos={todos} />}
